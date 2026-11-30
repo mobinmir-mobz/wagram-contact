@@ -98,7 +98,7 @@ nav.menu a:hover,nav.menu a.on{border-color:var(--ink)}
 .pc .fav.on svg{fill:#e14b5a;stroke:#e14b5a}
 .pc .pct{position:absolute;top:14px;right:14px;z-index:2;background:var(--ye);border-radius:5px;font-size:12px;font-weight:800;width:20px;height:20px;display:grid;place-items:center}
 .pc h4{margin:0;font-size:13px;font-weight:700;line-height:1.35;min-height:35px}
-.chip{align-self:flex-start;display:flex;align-items:center;gap:4px;border:1px solid #f1d27a;background:#fff8e3;border-radius:999px;font-size:11px;font-weight:600;padding:1px 8px}
+.chip{align-self:flex-start;display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;color:#5f6b62}.chip i{width:6px;height:6px;border-radius:50%;background:#2e9e5b;flex:none}
 .sw{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:18px}.sw i,.sw button{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.18);padding:0;flex:none}
 .sw button{cursor:pointer;transition:transform .15s}.sw button:hover{transform:scale(1.15)}.sw button.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #111}
 .pc .im img{transition:opacity .2s}
@@ -163,7 +163,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding-top:36px}
 .thumbs button{width:74px;height:60px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:3px}
 .thumbs button.on{border-color:#111}
 .thumbs img{width:100%;height:100%;object-fit:contain}
-.gal .chip{position:static;margin:4px auto 0;display:flex;width:max-content}
+.gal .chip{position:static;margin:2px auto 0;display:flex;width:max-content;font-size:12.5px}
 .info{padding:28px 30px;display:flex;flex-direction:column;gap:14px}
 .info .br{font-size:12px;letter-spacing:.5px;color:var(--mut);font-weight:600}
 .info h1{margin:0;font-size:26px;line-height:1.2}
@@ -452,7 +452,7 @@ const card=x=>`<article class="pc">
  <button class="fav ${favs.has(x.id)?'on':''}" data-fav="${x.id}" aria-label="Ajouter aux favoris">${ic('heart')}</button><span class="pct">%</span>
  <a href="#produit-${x.id}" class="im"><img loading="lazy" data-pimg="${x.id}" src="img/${x.img}.jpg" alt="${name(x)}"></a>
  <a href="#produit-${x.id}"><h4>${name(x)}</h4></a>
- <span class="chip">${ic('bolt','style="width:13px;height:13px;color:#d79a00"')}Retrait immédiat</span>
+ <span class="chip"><i></i>Retrait immédiat</span>
  <div class="sw">${vars(x).length>1?vars(x).map((v,i)=>`<button class="${i?'':'on'}" data-sw="${x.id}" data-img="${v[1]}" style="background:${bg(v[0])}" aria-label="Couleur ${i+1}"></button>`).join(''):`<i style="background:${bg(vars(x)[0][0])}"></i>`}</div>
  <div class="pr"><s>${eur(x.o)}</s><div><span class="off">-${pct(x)} %</span><b>${eur(x.p)}</b></div></div>
 </article>`;
@@ -539,7 +539,7 @@ produit(x){const rel=P.filter(y=>y.t===x.t&&y.id!==x.id).slice(0,8);return `<div
  <article class="pp">
   <div class="pp-top">
    <div class="gal"><div class="main"><img id="mainImg" src="img/${x.img}.jpg" alt="${name(x)}"></div>
-    <span class="chip">${ic('bolt','style="width:13px;height:13px;color:#d79a00"')}Retrait immédiat</span><div class="thumbs"><button class="on" id="th0" data-src="img/${x.img}.jpg"><img src="img/${x.img}.jpg" alt=""></button><button data-src="img/${x.t==='vue'?'ecaille':'solaires'}.jpg"><img src="img/${x.t==='vue'?'ecaille':'solaires'}.jpg" alt="" style="object-fit:cover"></button><button data-src="img/boutique.jpg"><img src="img/boutique.jpg" alt="" style="object-fit:cover"></button></div>
+    <span class="chip"><i></i>Retrait immédiat</span><div class="thumbs"><button class="on" id="th0" data-src="img/${x.img}.jpg"><img src="img/${x.img}.jpg" alt=""></button><button data-src="img/${x.t==='vue'?'ecaille':'solaires'}.jpg"><img src="img/${x.t==='vue'?'ecaille':'solaires'}.jpg" alt="" style="object-fit:cover"></button><button data-src="img/boutique.jpg"><img src="img/boutique.jpg" alt="" style="object-fit:cover"></button></div>
     </div>
    <div class="info">
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="br">${x.b.toUpperCase()}</span><button class="fav ${favs.has(x.id)?'on':''}" data-fav="${x.id}" style="border:1px solid var(--line);border-radius:50%;width:38px;height:38px;background:#fff">${ic('heart')}</button></div>
