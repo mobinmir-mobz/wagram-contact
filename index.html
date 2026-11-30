@@ -473,11 +473,6 @@ accueil(){return `<div class="wrap">
  <section class="cats">
   ${[['lunettes-de-soleil','Lunettes de soleil','l-sun','#fbeacb','#8a4f06'],['lunettes-de-vue','Montures de vue','l-glasses','#f7f6f3','#111'],['verres','Verres correcteurs','l-aperture','#e3f2fd','#1a3d7c'],['lentilles','Lentilles de contact','l-eye','#e8f5e9','#2d6a4f'],['accessoires','Accessoires','l-sparkles','#fff1ed','#c84b31']].map(([h,t,i,bg,co])=>`<a class="cat" href="#${h}"><span class="ic" style="background:${bg};color:${co}"><svg class="i"><use href="#${i}"/></svg></span><span class="cl">${t}</span></a>`).join('')}
  </section>
- ${row('Les offres Black Friday sur nos montures de vue',P.filter(x=>x.t==='vue'),'#lunettes-de-vue')}
- <section class="promos">
-  <a class="pb pimg" href="${DOC}" target="_blank" rel="noopener" aria-label="Réserver un examen de la vue sur Doctolib"><img src="img/promo-examen.jpg" alt="Réserver un examen de la vue – Prendre rendez-vous"><span class="docb"><svg class="i"><use href="#i-cal"/></svg>Réservation via <b>Doctolib</b></span></a>
-  <a class="pb pimg" href="#verres" aria-label="Gardez votre monture préférée et commandez de nouveaux verres à votre vue"><img src="img/promo-verres.jpg" alt="Gardez votre monture préférée et commandez de nouveaux verres à votre vue – Changer mes verres"></a>
- </section>
  <section class="lens-sec">
   <div class="lph"><img src="img/lentille-pose.jpg" alt="Pose d'une lentille de contact" loading="lazy"><span class="lyr">Depuis 1979</span></div>
   <div class="ltx"><span class="lkic">${ic('eye','style="width:15px;height:15px"')}Notre spécialité</span>
@@ -486,6 +481,11 @@ accueil(){return `<div class="wrap">
    <div class="lchips"><span>Lentilles souples et rigides</span><span>Kératocône</span><span>Orthokératologie (lentilles de nuit)</span><span>Suivi après chirurgie</span></div>
    <p class="lnote">Une ordonnance de votre ophtalmologiste est nécessaire avant toute adaptation.</p>
    <div class="lbtns"><a class="bt dk" href="${DOC}" target="_blank" rel="noopener">${ic('cal')}Prendre RDV d'adaptation</a><a class="bt" href="#lentilles">En savoir plus</a></div></div>
+ </section>
+ ${row('Les offres Black Friday sur nos montures de vue',P.filter(x=>x.t==='vue'),'#lunettes-de-vue')}
+ <section class="promos">
+  <a class="pb pimg" href="${DOC}" target="_blank" rel="noopener" aria-label="Réserver un examen de la vue sur Doctolib"><img src="img/promo-examen.jpg" alt="Réserver un examen de la vue – Prendre rendez-vous"><span class="docb"><svg class="i"><use href="#i-cal"/></svg>Réservation via <b>Doctolib</b></span></a>
+  <a class="pb pimg" href="#verres" aria-label="Gardez votre monture préférée et commandez de nouveaux verres à votre vue"><img src="img/promo-verres.jpg" alt="Gardez votre monture préférée et commandez de nouveaux verres à votre vue – Changer mes verres"></a>
  </section>
  ${row('Offre spéciale : lunettes de soleil à prix doux',P.filter(x=>x.b==='Mr Monkey'&&x.t==='soleil'),'#lunettes-de-soleil')}
  <section class="sec"><div class="sh"><h2>Formes de montures</h2></div>
