@@ -163,7 +163,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding-top:36px}
 .thumbs button{width:74px;height:60px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:3px}
 .thumbs button.on{border-color:#111}
 .thumbs img{width:100%;height:100%;object-fit:contain}
-.gal .chip{position:absolute;right:24px;bottom:96px}
+.gal .chip{position:static;margin:4px auto 0;display:flex;width:max-content}
 .info{padding:28px 30px;display:flex;flex-direction:column;gap:14px}
 .info .br{font-size:12px;letter-spacing:.5px;color:var(--mut);font-weight:600}
 .info h1{margin:0;font-size:26px;line-height:1.2}
@@ -539,8 +539,8 @@ produit(x){const rel=P.filter(y=>y.t===x.t&&y.id!==x.id).slice(0,8);return `<div
  <article class="pp">
   <div class="pp-top">
    <div class="gal"><div class="main"><img id="mainImg" src="img/${x.img}.jpg" alt="${name(x)}"></div>
-    <div class="thumbs"><button class="on" id="th0" data-src="img/${x.img}.jpg"><img src="img/${x.img}.jpg" alt=""></button><button data-src="img/${x.t==='vue'?'ecaille':'solaires'}.jpg"><img src="img/${x.t==='vue'?'ecaille':'solaires'}.jpg" alt="" style="object-fit:cover"></button><button data-src="img/boutique.jpg"><img src="img/boutique.jpg" alt="" style="object-fit:cover"></button></div>
-    <span class="chip">${ic('bolt','style="width:13px;height:13px;color:#d79a00"')}Retrait immédiat</span></div>
+    <span class="chip">${ic('bolt','style="width:13px;height:13px;color:#d79a00"')}Retrait immédiat</span><div class="thumbs"><button class="on" id="th0" data-src="img/${x.img}.jpg"><img src="img/${x.img}.jpg" alt=""></button><button data-src="img/${x.t==='vue'?'ecaille':'solaires'}.jpg"><img src="img/${x.t==='vue'?'ecaille':'solaires'}.jpg" alt="" style="object-fit:cover"></button><button data-src="img/boutique.jpg"><img src="img/boutique.jpg" alt="" style="object-fit:cover"></button></div>
+    </div>
    <div class="info">
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="br">${x.b.toUpperCase()}</span><button class="fav ${favs.has(x.id)?'on':''}" data-fav="${x.id}" style="border:1px solid var(--line);border-radius:50%;width:38px;height:38px;background:#fff">${ic('heart')}</button></div>
     <h1>${name(x)}</h1>
