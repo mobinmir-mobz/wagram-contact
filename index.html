@@ -251,6 +251,17 @@ footer{background:#fff;border-top:1px solid var(--line);padding-top:36px}
 .lchips{display:flex;flex-wrap:wrap;gap:8px}.lchips span{border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;background:#faf9f7}
 .lens-sec .lnote{font-size:13px;color:var(--mut)}.lbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 @media(max-width:760px){.lens-sec{grid-template-columns:1fr;margin:22px 0}.lens-sec .lph{min-height:230px}.lens-sec .lbtns{flex-direction:column}.lens-sec .lbtns .bt{width:100%}.lchips span{font-size:12px}}
+.loc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 40px}
+.loc-info{padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:12px}
+.loc h2{margin:0;font-size:clamp(20px,2.2vw,26px)}.loc .addr{margin:0;font-size:16px;line-height:1.5}
+.loc-h{display:grid;gap:6px;font-size:14px}.loc-h div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:5px}.loc-h span{color:var(--mut)}.loc-h b{white-space:nowrap;font-weight:600}
+.loc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}.loc-btns .bt{flex:1;min-width:140px}
+.loc .tel{margin:0;font-size:13px;color:var(--mut);text-align:center}
+.loc-map{position:relative;min-height:380px;background:#eef0ec}
+.loc-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none}.loc-map iframe.on{display:block}
+.map-fb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:repeating-linear-gradient(0deg,#e9ece6 0 38px,#f3f4f0 38px 40px),#eef0ec}
+.map-fb a{color:#1a3d7c;font-weight:600;text-decoration:underline}
+@media(max-width:760px){.loc{grid-template-columns:1fr;margin-bottom:24px}.loc-map{min-height:260px;order:-1}.loc-h{font-size:13px}}
 .toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-80px);background:#111;color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;z-index:99;transition:transform .3s}
 .toast.on{transform:translate(-50%,0)}
 @media(max-width:1000px){.track>*{flex-basis:calc((100% - 3*14px)/3.4)}.shapes{grid-template-columns:repeat(5,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.hd-tel{display:none}}
@@ -505,6 +516,17 @@ accueil(){return `<div class="wrap">
   </div>
   <button class="more" id="more">Voir plus ⌄</button>
  </section>
+ <section class="loc" id="boutique">
+  <div class="loc-info">
+   <span class="lkic" style="color:#8a4f06;background:#fbeacb">${ic('store','style="width:15px;height:15px"')}Notre boutique</span>
+   <h2>Venez nous rendre visite</h2>
+   <p class="addr"><b>Wagram Contact</b><br>141 boulevard Pereire<br>75017 Paris</p>
+   <div class="loc-h"><div><span>Lundi</span><b>14h – 19h</b></div><div><span>Mardi – vendredi</span><b>9h30 – 13h · 14h – 19h</b></div><div><span>Samedi</span><b>10h – 13h · 14h – 18h30</b></div><div><span>Dimanche</span><b>Fermé</b></div></div>
+   <div class="loc-btns"><a class="bt dk" href="https://www.google.com/maps/dir/?api=1&destination=Wagram+Contact%2C+141+Boulevard+Pereire%2C+75017+Paris" target="_blank" rel="noopener"><svg class="i"><path d="M3 11l18-8-8 18-2-8z"/></svg>Itinéraire</a><a class="bt" href="tel:+33147636969">${ic('phone')}Appeler</a></div>
+   <p class="tel">01 47 63 69 69</p>
+  </div>
+  <div class="loc-map"><div class="map-fb"><svg viewBox="0 0 24 24" class="i" style="width:40px;height:40px;color:#c84b31;fill:#c84b31;stroke:#fff"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg><b>141 bd Pereire, Paris 17e</b><a href="https://www.google.com/maps/dir/?api=1&destination=Wagram+Contact%2C+141+Boulevard+Pereire%2C+75017+Paris" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></div><iframe data-src="https://www.google.com/maps?q=Wagram+Contact%2C+141+Boulevard+Pereire%2C+75017+Paris&output=embed" title="Plan d'accès Wagram Contact" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+ </section>
 </div>`},
 list(kind,title,filter){const items=P.filter(filter);return `<div class="wrap">
  <div class="crumbs"><a href="#accueil">Accueil</a> / ${title}</div>
@@ -694,7 +716,7 @@ function render(){
  else if(['lentilles','verres','accessoires','contact','compte'].includes(h))html=pages.service(h);
  else if(h.startsWith('t-')){const el=document.getElementById(h);if(el){el.scrollIntoView();return}html=pages.accueil()}
  else html=pages.accueil();
- $('#app').innerHTML=html;document.body.classList.toggle('hasbar',h.startsWith('produit-'));if(window.__heroT)clearInterval(window.__heroT);initHero();window.scrollTo(0,0);initIA(h);drawer(false);document.querySelectorAll('.bnav [data-bn]').forEach(a=>a.classList.toggle('on',a.dataset.bn===(h||'accueil')||(a.dataset.bn==='analyse-visage'&&h.startsWith('visage-'))));
+ $('#app').innerHTML=html;document.body.classList.toggle('hasbar',h.startsWith('produit-'));if(window.__heroT)clearInterval(window.__heroT);initHero();window.scrollTo(0,0);initIA(h);drawer(false);{const mf=document.querySelector('.loc-map iframe');if(mf&&!/claudeusercontent|claude\.ai|localhost|127\.0/.test(location.hostname)){mf.src=mf.dataset.src;mf.classList.add('on')}}document.querySelectorAll('.bnav [data-bn]').forEach(a=>a.classList.toggle('on',a.dataset.bn===(h||'accueil')||(a.dataset.bn==='analyse-visage'&&h.startsWith('visage-'))));
 }
 function search(v){v=v.trim().toLowerCase();if(!v){render();return}
  const items=P.filter(x=>(name(x)+' '+x.f+' '+x.g).toLowerCase().includes(v));
